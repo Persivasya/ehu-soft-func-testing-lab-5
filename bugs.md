@@ -1,176 +1,177 @@
 ## BUG-01
 
-| Поле             | Значение                                                                                 |
-| ---------------- | ---------------------------------------------------------------------------------------- |
-| Идентификатор    | BUG-01                                                                                   |
-| Краткое описание | Приложение закрывается после нажатия "Search" с несуществующим путём в "Where to search" |
-| Симптом          | Аварийное завершение                                                                     |
-| Предусловия      | БС. Каталог `/home/persivasya/no_such_dir` не существует                                 |
+| **Field**         | Value                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| Identifier        | BUG-01                                                                                 |
+| Short description | Application closes after pressing "Search" with non-existing path in "Where to search" |
+| Symptom           | Crash                                                                                  |
+| Prerequisits      | BS. Directory `/home/persivasya/no_such_dir` does not exist                            |
 
-**Подробное описание.** Если в поле "Where to search" указан путь к несуществующему каталогу, после нажатия кнопки "Search" появляется окно "Error" с единственным текстом "Error!". После нажатия "OK" окно приложения закрывается, причина ошибки не указана
+**Detailed description.** If in the field "Where to search" the path to non-existing directory is entered, after pressing "Search" window "Error" appears with the only text "Error!". After pressing "OK" application window closes, the reason of the error is not stated
 
-**Ожидаемый результат:** приложение выводит сообщение о том, что указанный каталог не существует, и продолжает работу.
+**Expected result:** application shows message that the entered directory does not exist, and continues working.
 
-**Фактический результат:** после закрытия окна "Error!" приложение завершает работу.
+**Actual result:** after closing window "Error!" application ends work.
 
-| №   | Шаги                                                                    | Результат                                                |
-| --- | ----------------------------------------------------------------------- | -------------------------------------------------------- |
-| 1   | Ввести в поле "Where to search" значение `/home/persivasya/no_such_dir` | В поле отображается `/home/persivasya/no_such_dir`       |
-| 2   | Выбрать в списке "What to search" пункт "Audio (*.mp3, *.ogg, *.wav)"   | В списке отображается выбранный пункт                    |
-| 3   | Нажать кнопку "Search"                                                  | Открывается окно с заголовком "Error" и текстом "Error!" |
-| 4   | Нажать кнопку "OK" в окне "Error"                                       | **Окно приложения закрывается, процесс завершается**     |
+| №   | Steps                                                                   | Result                                                 |
+| --- | ----------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1   | Enter into "Where to search" value `/home/persivasya/no_such_dir`       | "Where to search" shows `/home/persivasya/no_such_dir` |
+| 2   | Select in the list "What to search" point "Audio (*.mp3, *.ogg, *.wav)" | In list chosen point is shown                          |
+| 3   | Press "Search"                                                          | Window with header "Error" and text "Error!" opens     |
+| 4   | Press "OK" in window "Error"                                            | **Application window closes, process ends**            |
 
 ---
 
 ## BUG-02
 
-| Поле             | Значение                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| Идентификатор    | BUG-02                                                                                     |
-| Краткое описание | Поиск типа Office не находит файлы `.xlsx` и файлы `.DOC` с расширением в верхнем регистре |
-| Симптом          | Неверный результат поиска                                                                  |
-| Предусловия      | БС. Каталог ТД                                                                             |
+| **Field**         | Value                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| Identifier        | BUG-02                                                                                          |
+| Short description | Search of type Office does not find `.xlsx` files and `.DOC` files with extension in upper case |
+| Symptom           | Wrong search result                                                                             |
+| Prerequisits      | BS. Directory ТД                                                                                |
 
-**Подробное описание.** Расширение `xlsx` указано в пункте "Office (*.doc, *.docx, *.xls, *.xlsx)", но файлы `office.xlsx` и `OFFICE_UPPER.XLSX` в результаты поиска не попадают. Также не находится файл `OFFICE_UPPER.DOC`, хотя остальные расширения сравниваются без учёта регистра.
+**Detailed description.** Extension `xlsx` is listed in point "Office (*.doc, *.docx, *.xls, *.xlsx)", but files `office.xlsx` and `OFFICE_UPPER.XLSX` are not in the search results. Also file `OFFICE_UPPER.DOC` is not found, although other extensions are compared case-insensitive.
 
-**Ожидаемый результат:** в таблице есть строки `office.xlsx`, `OFFICE_UPPER.XLSX` и `OFFICE_UPPER.DOC`, "Items found" - 8.
+**Expected result:** table contains lines `office.xlsx`, `OFFICE_UPPER.XLSX` and `OFFICE_UPPER.DOC`, "Items found" - 8.
 
-**Фактический результат:** строк `office.xlsx`, `OFFICE_UPPER.XLSX` и `OFFICE_UPPER.DOC` нет, "Items found" - 5.
+**Actual result:** lines `office.xlsx`, `OFFICE_UPPER.XLSX` and `OFFICE_UPPER.DOC` are missing, "Items found" - 5.
 
-| №   | Шаги                                                                            | Результат                              |
-| --- | ------------------------------------------------------------------------------- | -------------------------------------- |
-| 1   | Ввести в поле "Where to search" путь к каталогу ТД                              | В поле отображается путь к каталогу ТД |
-| 2   | Выбрать в списке "What to search" пункт "Office (*.doc, *.docx, *.xls, *.xlsx)" | В списке отображается выбранный пункт  |
-| 3   | Нажать кнопку "Search"                                                          | В таблице отображается 5 файлов        |
+| №   | Steps                                                                             | Result                                       |
+| --- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| 1   | Enter into "Where to search" path to directory ТД                                 | "Where to search" shows path to directory ТД |
+| 2   | Select in the list "What to search" point "Office (*.doc, *.docx, *.xls, *.xlsx)" | In list chosen point is shown                |
+| 3   | Press "Search"                                                                    | Table shows 5 files                          |
 
-**Приложения:** [bug-02.png](bug-02.png)
+**Attachments:** [bug-02.png](bug-02.png)
 
 ---
 
 ## BUG-03
 
-| Поле               | Значение                                                                    |
-| ---------------- | --------------------------------------------------------------------------- |
-| Идентификатор      | BUG-03                                                                      |
-| Краткое описание   | Пункт меню "Языки - Английский" не переключает интерфейс на английский язык |
-| Симптом            | Функция не работает                                                         |
-| Предусловия        | БС                                                                          |
+| **Field**         | Value                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Identifier        | BUG-03                                                                        |
+| Short description | Menu point "Языки - Английский" does not switch interface to English language |
+| Symptom           | Function does not work                                                        |
+| Prerequisits      | BS                                                                            |
 
-**Подробное описание.** В русском интерфейсе пункт "Английский" в меню "Языки" не выполняет никаких действий: меню закрывается, надписи интерфейса остаются на русском языке.
+**Detailed description.** In Russian interface point "Английский" in menu "Языки" does not do any actions: menu closes, interface inscriptions stay on Russian language.
 
-**Ожидаемый результат:** после выбора пункта "Английский" в меню "Языки" все надписи интерфейса отображаются на английском языке, меню называется "Language".
+**Expected result:** after choosing point "Английский" in menu "Языки" all interface inscriptions are shown on English language, menu is called "Language".
 
-**Фактический результат:** после выбора пункта "Английский" меню закрывается, интерфейс остаётся на русском языке.
+**Actual result:** after choosing point "Английский" menu closes, interface stays on Russian language.
 
-| №   | Шаги                                      | Результат                                                                      |
-| --- | ----------------------------------------- | ------------------------------------------------------------------------------ |
-| 1   | Щёлкнуть по меню "Language" в строке меню | Открывается выпадающее меню с пунктами "English", "Russian", "Others..."       |
-| 2   | Выбрать пункт "Russian"                   | Меню закрывается, надписи переводятся на руссский                              |
-| 3   | Щёлкнуть по меню "Языки" в строке меню    | Открывается выпадающее меню с пунктами "Английский", "Русский", "Другие"       |
-| 4   | Выбрать пункт "Английский"                | **Меню закрывается, надписи не меняются, интерфейс остаётся на русском языке** |
+| №   | Steps                                    | Result                                                                           |
+| --- | ---------------------------------------- | -------------------------------------------------------------------------------- |
+| 1   | Click on menu "Language" in the menu bar | Drop-down menu opens with points "English", "Russian", "Others..."               |
+| 2   | Choose point "Russian"                   | Menu closes, inscriptions are translated to Russian                              |
+| 3   | Click on menu "Языки" in the menu bar    | Drop-down menu opens with points "Английский", "Русский", "Другие"               |
+| 4   | Choose point "Английский"                | **Menu closes, inscriptions do not change, interface stays on Russian language** |
 
 ---
 
 ## BUG-04
 
-| Поле               | Значение                                                                       |
-| ------------------ | ------------------------------------------------------------------------------ |
-| Идентификатор      | BUG-04                                                                         |
-| Краткое описание   | При наведении курсора на имя видеофайла не отображается миниатюра первого кадра |
-| Симптом            | Функция отсутствует                                                            |
-| Предусловия        | БС. Каталог ТД                                                                 |
+| **Field**         | Value                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Identifier        | BUG-04                                                                             |
+| Short description | On hover over the name of video file the thumbnail of the first frame is not shown |
+| Symptom           | Function is missing                                                                |
+| Prerequisits      | BS. Directory ТД                                                                   |
 
-**Подробное описание.** Для найденных видеофайлов при наведении курсора на ячейку столбца "Name" никакие элементы интерфейса не появляются. Миниатюра первого кадра не отображается.
+**Detailed description.** For found video files on hover over the cell of column "Name" no interface elements appear. Thumbnail of the first frame is not shown.
 
-**Ожидаемый результат:** рядом с курсором отображается миниатюра первого кадра (зелёный прямоугольник) размером не более 100×100 пикселей.
+**Expected result:** near the cursor thumbnail of the first frame (green rectangle) with size no more than 100×100 pixels is shown.
 
-**Фактический результат:** миниатюра не отображается, интерфейс не меняется.
+**Actual result:** thumbnail is not shown, interface does not change.
 
-| №   | Шаги                                                                   | Результат                              |
-| --- | ---------------------------------------------------------------------- | -------------------------------------- |
-| 1   | Ввести в поле "Where to search" путь к каталогу ТД                     | В поле отображается путь к каталогу ТД |
-| 2   | Выбрать в списке "What to search" пункт "Video (*.avi, *.mpg, *.mpeg)" | В списке отображается выбранный пункт  |
-| 3   | Нажать кнопку "Search"                                                 | В таблице 7 строк с видеофайлами       |
-| 4   | Навести курсор на ячейку "Name" строки `video.avi` и удерживать 3 с    | **Миниатюра не отображается**          |
-| 5   | Повторить шаг 4 для строк `video.mpg` и `video.mpeg`                   | **Миниатюра не отображается**          |
+| №   | Steps                                                                    | Result                                       |
+| --- | ------------------------------------------------------------------------ | -------------------------------------------- |
+| 1   | Enter into "Where to search" path to directory ТД                        | "Where to search" shows path to directory ТД |
+| 2   | Select in the list "What to search" point "Video (*.avi, *.mpg, *.mpeg)" | In list chosen point is shown                |
+| 3   | Press "Search"                                                           | Table has 7 lines with video files           |
+| 4   | Hover cursor over "Name" cell of line `video.avi` and hold for 3 s       | **Thumbnail is not shown**                   |
+| 5   | Repeat step 4 for lines `video.mpg` and `video.mpeg`                     | **Thumbnail is not shown**                   |
 
-**Приложения:** [bug-04.png](bug-04.png), [bug-04-05.png](bug-04-05.png)
+**Attachments:** [bug-04.png](bug-04.png), [bug-04-05.png](bug-04-05.png)
 
 ---
 
 ## BUG-05
 
-| Поле               | Значение                                                                  |
-| ------------------ | ------------------------------------------------------------------------- |
-| Идентификатор      | BUG-05                                                                    |
-| Краткое описание   | Размер файла в столбце "Size" выводится в байтах без единиц измерения     |
-| Симптом            | Неверное отображение данных                                               |
-| Предусловия        | БС. Каталог ТД                                                            |
+| **Field**         | Value                                                                  |
+| ----------------- | ---------------------------------------------------------------------- |
+| Identifier        | BUG-05                                                                 |
+| Short description | File size in column "Size" is shown in bytes without measurement units |
+| Symptom           | Wrong data display                                                     |
+| Prerequisits      | BS. Directory ТД                                                       |
 
-**Подробное описание.** В столбце "Size" выводится целое число байт без единиц измерения, например `40024`. Единицы не подбираются автоматически: файл размером 40 024 Б должен отображаться в килобайтах.
+**Detailed description.** In column "Size" an integer number of bytes is shown without measurement units, for example `40024`. Units are not selected automatically: file with size 40 024 B must be shown in kilobytes.
 
-**Ожидаемый результат:** для `video.avi` размер отображается с единицей измерения, например `39.1 KB`.
+**Expected result:** for `video.avi` size is shown with measurement unit, for example `39.1 KB`.
 
-**Фактический результат:** для `video.avi` отображается `40024`.
+**Actual result:** for `video.avi` `40024` is shown.
 
-| № | Шаги                                                                   | Результат                                              |
-| - | ---------------------------------------------------------------------- | ------------------------------------------------------ |
-| 1 | Ввести в поле "Where to search" путь к каталогу ТД                      | В поле отображается путь к каталогу ТД                |
-| 2 | Выбрать в списке "What to search" пункт "Video (*.avi, *.mpg, *.mpeg)" | В списке отображается выбранный пункт                  |
-| 3 | Нажать кнопку "Search"                                                  | В таблице 7 строк с видеофайлами                       |
-| 4 | Найти строку `video.avi` и посмотреть значение в столбце "Size"         | **Отображается `40024` без единиц измерения**          |
+| №   | Steps                                                                    | Result                                         |
+| --- | ------------------------------------------------------------------------ | ---------------------------------------------- |
+| 1   | Enter into "Where to search" path to directory ТД                        | "Where to search" shows path to directory ТД   |
+| 2   | Select in the list "What to search" point "Video (*.avi, *.mpg, *.mpeg)" | In list chosen point is shown                  |
+| 3   | Press "Search"                                                           | Table has 7 lines with video files             |
+| 4   | Find line `video.avi` and check value in column "Size"                   | **`40024` is shown without measurement units** |
 
-**Приложения:** [bug-04-05.png](bug-04-05.png)
+**Attachments:** [bug-04-05.png](bug-04-05.png)
 
 ---
 
 ## BUG-06
 
-| Поле               | Значение                                                                   |
-| ------------------ | -------------------------------------------------------------------------- |
-| Идентификатор      | BUG-06                                                                     |
-| Краткое описание   | Поле "What to search" допускает ввод произвольного текста                  |
-| Симптом            | Отсутствует проверка ввода                                                 |
-| Предусловия        | БС. Каталог ТД                                                             |
+| **Field**         | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| Identifier        | BUG-06                                          |
+| Short description | Field "What to search" allows entering any text |
+| Symptom           | Input validation is missing                     |
+| Prerequisits      | BS. Directory ТД                                |
 
-**Подробное описание.** Набор типов файлов в поле "What to search"  должен быть строго фиксирован, но поле можно редактировать с клавиатуры. Приложение принимает любой текст. Для текста без какой-либо маски поиск возвращает 0 файлов без сообщения об ошибке. Если отредактировать текст выбранного пункта, приложение ищет только по маскам, оставшимся в тексте: после удаления `*.mpeg` из пункта Video файлы `.mpeg` перестают находиться.
+**Detailed description.** The set of file types in the field "What to search" must be strictly fixed, but the field can be edited from the keyboard. Application accepts any text. For text without any mask search returns 0 files without error message. If the text of chosen point is edited, application searches only by masks that are left in the text: after deleting `*.mpeg` from point Video files `.mpeg` are not found anymore.
 
-**Ожидаемый результат:** поле не позволяет вводить текст, доступен только выбор одного из пунктов Audio, Video, Office.
+**Expected result:** field does not allow entering text, only choosing one of the points Audio, Video, Office is available.
 
-**Фактический результат:** поле принимает произвольный текст, результат поиска зависит от введённого текста.
+**Actual result:** field accepts any text, search result depends on the entered text.
 
-| № | Шаги                                                                                            | Результат                                                                  |
-| - | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 1 | Ввести в поле "Where to search" путь к каталогу ТД                                               | В поле отображается путь к каталогу ТД                                    |
-| 2 | Щёлкнуть по текстовой части поля "What to search", удалить текст и ввести `Хихи`                 | **В поле отображается `Хихи`**                                             |
-| 3 | Нажать кнопку "Search"                                                                           | Таблица пуста, "No content in table", "Items found" равно 0, сообщения об ошибке нет |
-| 4 | Выбрать в списке "What to search" пункт "Video (*.avi, *.mpg, *.mpeg)"                          | В поле отображается выбранный пункт                                        |
-| 5 | Щёлкнуть по текстовой части поля, удалить фрагмент `, *.mpeg)` в конце текста и нажать Enter      | **В поле отображается `Video (*.avi, *.mpg`**                              |
-| 6 | Нажать кнопку "Search"                                                                           | **В таблице 5 строк, файлов `video.mpeg` и `VIDEO_UPPER.MPEG` нет**        |
+| №   | Steps                                                                                                | Result                                                                                   |
+| --- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1   | Enter into "Where to search" path to directory ТД                                                    | "Where to search" shows path to directory ТД                                             |
+| 2   | Click the text part of the field "What to search", delete text and enter `Хихи`                      | **Field shows `Хихи`**                                                                   |
+| 3   | Press "Search"                                                                                       | Table is empty, "No content in table", "Items found" equals 0, there is no error message |
+| 4   | Select in the list "What to search" point "Video (*.avi, *.mpg, *.mpeg)"                             | Field shows chosen point                                                                 |
+| 5   | Click the text part of the field, delete fragment `, *.mpeg)` at the end of the text and press Enter | **Field shows `Video (*.avi, *.mpg`**                                                    |
+| 6   | Press "Search"                                                                                       | **Table has 5 lines, files `video.mpeg` and `VIDEO_UPPER.MPEG` are missing**             |
 
-**Приложения:** [bug-06.png](bug-06.png) (поиск с текстом `Хихи`), [bug-06-2.png](bug-06-2.png) (поиск с изменённым пунктом Video, найдено 5 файлов без `.mpeg`).
+**Attachments:** [bug-06.png](bug-06.png) (search with text `Хихи`), [bug-06-2.png](bug-06-2.png) (search with edited point Video, 5 files found without `.mpeg`).
 
 ---
 
 ## BUG-07
 
-| Поле               | Значение                                                                         |
-| ------------------ | -------------------------------------------------------------------------------- |
-| Идентификатор      | BUG-07                                                                           |
-| Краткое описание   | В русском интерфейсе окно "Language management" отображается на английском языке |
-| Симптом            | Неполная локализация                                                             |
-| Предусловия        | БС                                                                               |
+| **Field**         | Value                                                                          |
+| ----------------- | ------------------------------------------------------------------------------ |
+| Identifier        | BUG-07                                                                         |
+| Short description | In Russian interface window "Language management" is shown on English language |
+| Symptom           | Incomplete localization                                                        |
+| Prerequisits      | BS                                                                             |
 
-**Подробное описание.** После переключения интерфейса на русский язык пункт меню "Языки - Другие - Управление" открывает окно управления языками, все надписи которого остаются на английском языке. (актуально так же для "О программе - Об этой программе")
+**Detailed description.** After switching interface to Russian language menu point "Языки - Другие - Управление" opens language management window, all inscriptions of which stay on English language. (also actual for "О программе - Об этой программе")
 
-**Ожидаемый результат:** заголовок, текст окна и подпись кнопки отображаются на русском языке.
+**Expected result:** header, window text and button caption are shown on Russian language.
 
-**Фактический результат:** все надписи в рамках окна отображены на английском языке
+**Actual result:** all inscriptions inside the window are shown on English language
 
-| №   | Шаги                                                                | Результат                                                            |
-| --- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1   | Щёлкнуть по меню "Language" в строке меню и выбрать пункт "Russian" | Надписи интерфейса на русском языке, меню называется "Языки"         |
-| 2   | Щёлкнуть по меню "Языки" и навести курсор на пункт "Другие"         | Открывается подменю с пунктом "Управление"                           |
-| 3   | Выбрать пункт "Управление"                                          | **Открывается окно внутри которого все надписи на английском языке** |
+| №   | Steps                                                               | Result                                                                     |
+| --- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Click on menu "Language" in the menu bar and choose point "Russian" | Interface inscriptions on Russian language, menu is called "Языки"         |
+| 2   | Click on menu "Языки" and hover cursor over point "Другие"          | Submenu with point "Управление" opens                                      |
+| 3   | Choose point "Управление"                                           | **Window opens, inside of which all inscriptions are on English language** |
 
-**Приложения:** [bug-07.png](bug-07.png)
+**Attachments:** [bug-07.png](bug-07.png)
+
